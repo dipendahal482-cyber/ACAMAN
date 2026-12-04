@@ -1,0 +1,19 @@
+body {
+  font-family: Arial, sans-serif;
+  background: #eef2ff;
+  padding: 30px;
+}
+
+.box {
+  max-width: 300px;
+  margin: auto;
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+}
+
+input, button {
+  width: 100%;
+  padding: 8px;
+  margin-top: 8px;
+}
