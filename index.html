@@ -1,24 +1,50 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>Login</title>
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard - ACAMAN</title>
+    <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+    <div class="card wide">
+        <div class="header-row">
+            <div>
+                <h1>ACAMAN</h1>
+                <p class="subtitle">Welcome, {{ student_name }}</p>
+                <p id="progressText" class="progress-text">0 / 0 Completed (0%)</p>
+            </div>
+            <a href="/logout" class="logout-link">Log Out</a>
+        </div>
 
-  <div class="box" id="loginBox">
-    <h2>Login</h2>
-    <p id="msg"></p>
-    <input id="user" placeholder="student">
-    <input id="pass" type="password" placeholder="1234">
-    <button id="loginBtn">Sign In</button>
-  </div>
+        <div class="progress-track">
+            <div id="progressFill" class="progress-fill"></div>
+        </div>
 
-  <div class="box" id="homeBox" style="display:none;">
-    <h2>Welcome, student!</h2>
-    <button id="logoutBtn">Log Out</button>
-  </div>
+        <section>
+            <h2>Assignments</h2>
+            <form id="assignmentForm" class="inline-form">
+                <input type="text" id="subjectInput" placeholder="Subject" required />
+                <input type="text" id="titleInput" placeholder="Assignment Title" required />
+                <input type="date" id="dueDateInput" required />
+                <button type="submit" class="btn">Add</button>
+            </form>
+            <ul id="assignmentList" class="item-list"></ul>
+        </section>
 
-  <script src="app.js"></script>
+        <hr />
+
+        <section>
+            <h2>Study Plans</h2>
+            <form id="studyPlanForm" class="inline-form">
+                <input type="text" id="planSubjectInput" placeholder="Subject to Study" required />
+                <input type="date" id="studyDateInput" required />
+                <button type="submit" class="btn green">Add Plan</button>
+            </form>
+            <ul id="studyPlanList" class="item-list"></ul>
+        </section>
+    </div>
+
+    <script src="app.js"></script>
 </body>
 </html>
