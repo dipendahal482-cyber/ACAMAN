@@ -1,48 +1,33 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>Login - ACAMAN</title>
-  <style>
-    body {
-      font-family: sans-serif;
-      background: #101828;
-      color: white;
-      max-width: 360px;
-      margin: 50px auto;
-      padding: 15px;
-    }
-    input, button {
-      width: 100%;
-      padding: 8px;
-      margin: 6px 0;
-      box-sizing: border-box;
-    }
-    button {
-      background: #2563eb;
-      color: white;
-      border: none;
-      cursor: pointer;
-    }
-    p { color: #f87171; }
-  </style>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login & Register - ACAMAN</title>
+    <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <h2>Login</h2>
-  <p>{{ msg }}</p>
-  <form action="/login" method="POST">
-    <input type="text" name="email" placeholder="Email" required>
-    <input type="password" name="password" placeholder="Password" required>
-    <button type="submit">Login</button>
-  </form>
+    <div class="card">
+        <h2>Student Login</h2>
+        {% if message %}
+            <p class="notice">{{ message }}</p>
+        {% endif %}
 
-  <hr>
+        <form action="/login" method="POST" class="stack">
+            <input type="email" name="email" placeholder="Email Address" required />
+            <input type="password" name="password" placeholder="Password" required />
+            <button type="submit" class="btn">Log In</button>
+        </form>
 
-  <h3>Register</h3>
-  <form action="/register" method="POST">
-    <input type="text" name="name" placeholder="Name" required>
-    <input type="text" name="email" placeholder="Email" required>
-    <input type="password" name="password" placeholder="Password" required>
-    <button type="submit">Register</button>
-  </form>
+        <hr />
+
+        <h3>Create New Account</h3>
+        <form action="/register" method="POST" class="stack">
+            <input type="text" name="name" placeholder="Full Name" required />
+            <input type="email" name="email" placeholder="Email Address" required />
+            <input type="password" name="password" placeholder="Password" required />
+            <button type="submit" class="btn green">Register</button>
+        </form>
+    </div>
 </body>
 </html>
